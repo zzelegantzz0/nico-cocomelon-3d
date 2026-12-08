@@ -1,0 +1,51 @@
+name: Render 3D Cocomelon Video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  render-3d:
+    name: Render 3D Cocomelon (4.5 min)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ./video-project
+
+      - name: Install Playwright Chromium with system dependencies
+        run: npx playwright install chromium --with-deps
+        working-directory: ./video-project
+
+      - name: Render 3D video (4.5 min = 271s @ 30fps)
+        run: node src/render-playwright.js --from 0 --to 271 --fps 30 --scale 1 --out renders/final --mp4
+        working-directory: ./video-project
+        env:
+          DISPLAY: ':99'
+
+      - name: Upload final MP4 as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nico-cocomelon-3d-final
+          path: video-project/renders/final/../final_0-271.mp4
+          retention-days: 30
+
+      - name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-logs
+          path: video-project/renders/
+          retention-days: 7
