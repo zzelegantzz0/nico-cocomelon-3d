@@ -1,0 +1,19 @@
+{
+  "name": "nico-cocomelon-3d",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "render": "node src/render.js",
+    "preview": "node scripts/preview.mjs",
+    "dev": "node src/dev-server.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "gsap": "^3.15.1",
+    "canvas": "^3.2.3",
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0"
+  }
+}
